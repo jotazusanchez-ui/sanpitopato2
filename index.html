@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>San Valentín 💘</title>
+
+  <style>
+    body{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      display:flex;
+      min-height:100vh;
+      align-items:center;
+      justify-content:center;
+      margin:0;
+      background:#fff6fb;
+      color:#222;
+    }
+
+    .card{
+      background:white;
+      padding:30px;
+      border-radius:20px;
+      box-shadow:0 12px 30px rgba(0,0,0,.12);
+      width:min(520px, 92vw);
+      text-align:center;
+    }
+
+    a{
+      color:#d1006b;
+      font-weight:700;
+      text-decoration:none;
+      font-size:1.1rem;
+    }
+
+    #questionBox{ display:none; margin-top:18px; }
+
+    #question{
+      font-size:1.6rem;
+      margin:14px 0 20px;
+    }
+
+    .btnRow{
+      display:flex;
+      gap:14px;
+      justify-content:center;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    button{
+      border:0;
+      padding:12px 22px;
+      border-radius:14px;
+      cursor:pointer;
+      font-weight:700;
+      font-size:1rem;
+      transition: transform .15s ease;
+    }
+
+    #noBtn{ background:#eeeeee; }
+    #yesBtn{
+      background:#ff2d7a;
+      color:white;
+      transform-origin:center;
+    }
+
+    #textBox{
+      display:none;
+      margin-top:30px;
+    }
+
+    .loveText{
+      font-size:2rem;
+      font-weight:900;
+      letter-spacing:1px;
+      color:#d1006b;
+      animation: pop 0.6s ease-out;
+    }
+
+    .heart{
+      font-size:3rem;
+      margin-top:10px;
+      animation: beat 1s infinite;
+    }
+
+    @keyframes pop{
+      from{ transform:scale(0.6); opacity:0; }
+      to{ transform:scale(1); opacity:1; }
+    }
+
+    @keyframes beat{
+      0%,100%{ transform:scale(1); }
+      50%{ transform:scale(1.2); }
+    }
+
+    .hint{
+      font-size:.95rem;
+      opacity:.75;
+      margin-top:10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+
+    <div id="startBox">
+      <a href="#" id="startLink">Haz clic aquí 💘</a>
+      <div class="hint">Toca para empezar</div>
+    </div>
+
+    <div id="questionBox">
+      <div id="question">¿QUIERES SER MI SAN VALENTÍN?</div>
+
+      <div class="btnRow">
+        <button id="noBtn" type="button">NO</button>
+        <button id="yesBtn" type="button">SÍ</button>
+      </div>
+
+      <div class="hint" id="noCountHint"></div>
+    </div>
+
+    <div id="textBox">
+      <div class="loveText">
+        DE MI PARA TÚ<br>
+        TE QUIERE TU AMORCINO
+      </div>
+      <div class="heart">❤️</div>
+    </div>
+
+  </div>
+
+  <script>
+    const startLink = document.getElementById("startLink");
+    const startBox = document.getElementById("startBox");
+    const questionBox = document.getElementById("questionBox");
+    const textBox = document.getElementById("textBox");
+
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const noCountHint = document.getElementById("noCountHint");
+
+    let yesScale = 1;
+    let noCount = 0;
+
+    startLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      startBox.style.display = "none";
+      questionBox.style.display = "block";
+      textBox.style.display = "none";
+      yesScale = 1;
+      noCount = 0;
+      yesBtn.style.transform = `scale(${yesScale})`;
+      noCountHint.textContent = "";
+    });
+
+    noBtn.addEventListener("click", () => {
+      noCount++;
+      yesScale *= 2;
+      yesBtn.style.transform = `scale(${yesScale})`;
+      noCountHint.textContent =
+        `HAS DICHO "NO" ${noCount} VEZ/VECES… 😅`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      questionBox.style.display = "none";
+      textBox.style.display = "block";
+    });
+  </script>
+
+</body>
+</html>
